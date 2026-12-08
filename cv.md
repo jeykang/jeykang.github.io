@@ -1,7 +1,7 @@
 # Jey Kang
 
 *Curriculum Vitae*
-*Updated: October 1, 2026*
+*Updated: December 8, 2026*
 
 ---
 
@@ -23,6 +23,10 @@
 * **Korean GED (검정고시)** — **2015**
 
 ## Publications
+
+* **Kang, J.**, Jung, S., Kim, K., Gardner, C., Yeom, J.-S., Ahn, T.-H., and Kim, J. (2026). *HPC-CARLA: Closed-Loop Evaluation of Autonomous Driving Agents as a Resilient, Schedulable HPC Workload.* *Workshop on Workflows in Support of Large-Scale Science (WORKS 2026)*, held with SC26.
+
+* **Kang, J.**, Kim, K., Mok, J., Kim, H., Sung, H., Park, S., and Kim, J. (2026). *Move Metadata, Not Data: A Register-in-Place Lakehouse for Large Autonomous-Driving Datasets.* *PDSW'26: The 11th International Parallel Data Systems Workshop*, held with SC26. Work-in-progress paper.
 
 * **Kang, J.**, Kim, K., Mok, J., Kim, H., Sung, H., Park, S., and Kim, J. (2026). *멀티모달 자율주행 데이터 관리를 위한 메달리온 아키텍처 데이터 레이크하우스* [A Medallion-Architecture Data Lakehouse for Multimodal Autonomous Driving Data Management]. *제36회 통신정보 합동학술대회 (JCCI 2026)*.
 
