@@ -1,12 +1,13 @@
-# Everything the site says is in this file. Edit it, then run: python build.py
+# Most of the site text lives here. Edit it, then run: python build.py
+# The README says where the rest is.
 #
-# The home page and the CV share the publications below, so each paper is
-# entered once. Korean text can be typed anywhere; the build picks the right
-# font for it. Lines that start with # are not published.
+# The home page and CV share the publications below, so each paper is entered
+# once. Korean text works anywhere; the build selects the right font. Lines
+# that start with # are not published.
 
 [site]
 url = "https://jkang.dev"
-description = "Jey Kang is an AI researcher and MS/Ph.D. student at the Gwangju Institute of Science and Technology (GIST), working on test and data infrastructure for autonomous driving."
+description = "Jey Kang is an AI researcher and MS/Ph.D. student at the Gwangju Institute of Science and Technology (GIST), building test and data infrastructure for autonomous driving."
 
 [person]
 name = "Jey Kang"
@@ -19,7 +20,7 @@ scholar = "https://scholar.google.com/citations?user=F-s_0ocAAAAJ"
 # The bio, one paragraph per entry.
 bio = [
   "I'm an MS/Ph.D. student in the AI Graduate School at the Gwangju Institute of Science and Technology (GIST), in the Networked Intelligence Laboratory (NetAI).",
-  "I specialize in neural networks for computer vision and point clouds. Lately I've been building the systems underneath them: one that runs closed-loop driving tests across a GPU cluster, and one that organizes driving datasets too large to move. I'm also interested in Gaussian splatting and digital twins as sources of training data.",
+  "I specialize in neural networks for computer vision and point clouds, and lately I've been building the systems underneath them: one that runs closed-loop driving tests across a GPU cluster and one that organizes driving datasets too large to move. I'm also interested in Gaussian splatting and digital twins as sources of training data.",
 ]
 
 
@@ -28,17 +29,17 @@ bio = [
 # Each fact is a name and a value, with a web address as an optional third item.
 
 [research]
-intro = "The same interchange, three ways: as a test route, as a dataset and as a reconstruction."
+intro = "One interchange, three views: test route, dataset, and reconstruction."
 
 [[research.areas]]
 id = "evaluation"
 title = "Evaluation"
 text = [
-  "In a closed-loop test the driving policy controls the car, so each mistake changes what happens next. Such tests are slow, and the simulator crashes.",
-  "HPC-CARLA runs them as ordinary jobs on a SLURM cluster. One persistent CARLA server per GPU works through a queue of policies, routes and weather. It recovers from crashes, and it keeps the routes a job has already scored even if the job then fails.",
+  "Because the driving policy controls the car in a closed-loop test, each mistake changes what happens next; these tests run slowly, and the simulator crashes.",
+  "HPC-CARLA runs closed-loop tests as ordinary SLURM cluster jobs. On each GPU, one persistent CARLA server works through a queue of policies, routes, and weather. HPC-CARLA recovers from crashes and preserves scored routes even if a job later fails.",
 ]
 facts = [
-  ["Final campaign", "2,835 jobs on 16 GPUs in 108.6 hours"],
+  ["Final campaign", "2,835 jobs across 16 GPUs in 108.6 hours"],
   ["Combinations", "5 policies × 27 route files × 21 weather presets"],
   ["Route results saved", "13,059"],
 ]
@@ -51,12 +52,12 @@ links = [
 id = "data"
 title = "Data"
 text = [
-  "Autonomous-driving datasets have become too large to copy into every new system. This lakehouse leaves the files where they are and registers only their metadata, as Apache Iceberg tables.",
-  "The tables come in three tiers. Bronze holds every clip, silver drops those that fail quality checks, and gold keeps the hardest ones, so difficult driving can be found with a query.",
+  "Autonomous-driving datasets have grown too large to copy into every new system, so this lakehouse leaves the files in place and registers only their metadata in Apache Iceberg tables.",
+  "Three table tiers organize the clips: bronze holds everything, silver drops quality-check failures, and gold isolates the hardest clips so a query can find difficult driving.",
 ]
 facts = [
-  ["Dataset", "NVIDIA PhysicalAI Autonomous Vehicles: camera, lidar and radar"],
-  ["Built with", "Apache Iceberg, Polaris, Spark and Trino"],
+  ["Dataset", "NVIDIA PhysicalAI Autonomous Vehicles (camera, lidar, and radar)"],
+  ["Built with", "Apache Iceberg, Polaris, Spark, and Trino"],
 ]
 links = [
   ["Paper", "https://sc26.conference-program.com/presentation/?id=ws_pdswwip103&sess=sess129"],
@@ -67,11 +68,11 @@ links = [
 id = "reconstruction"
 title = "Reconstruction"
 text = [
-  "A scene that has been rebuilt in 3D can be used again: seen from new angles, or changed to make training data that was never recorded. I'm interested in neural Gaussian splatting for data augmentation, and in digital twins as a source of synthetic data.",
+  "Rebuilding a scene in 3D lets you view it from new angles or alter it to create training data that was never recorded. I'm interested in neural Gaussian splatting for data augmentation and digital twins for synthetic data.",
 ]
 facts = [
-  ["cse_neural_recon", "Turns RGB-D video from surveillance robots into 3D point clouds", "https://github.com/jeykang/cse_neural_recon"],
-  ["gcnnpcr", "Fills in incomplete point clouds of indoor scenes", "https://github.com/jeykang/gcnnpcr"],
+  ["cse_neural_recon", "Converts RGB-D video from surveillance robots into 3D point clouds", "https://github.com/jeykang/cse_neural_recon"],
+  ["gcnnpcr", "Completes partial point clouds of indoor scenes", "https://github.com/jeykang/gcnnpcr"],
 ]
 
 
@@ -86,7 +87,7 @@ year = 2026
 authors = "Kang, J., Jung, S., Kim, K., Gardner, C., Yeom, J.-S., Ahn, T.-H., and Kim, J."
 title = "HPC-CARLA: Closed-Loop Evaluation of Autonomous Driving Agents as a Resilient, Schedulable HPC Workload"
 venue = "Workshop on Workflows in Support of Large-Scale Science (WORKS 2026)"
-note = "held with SC26"
+note = "co-located with SC26"
 url = "https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a575/2lkuEbYj7cQ"
 
 [[publications.list]]
@@ -94,7 +95,7 @@ year = 2026
 authors = "Kang, J., Kim, K., Mok, J., Kim, H., Sung, H., Park, S., and Kim, J."
 title = "Move Metadata, Not Data: A Register-in-Place Lakehouse for Large Autonomous-Driving Datasets"
 venue = "PDSW'26: The 11th International Parallel Data Systems Workshop"
-note = "held with SC26. Work-in-progress paper"
+note = "co-located with SC26; work-in-progress paper"
 url = "https://sc26.conference-program.com/presentation/?id=ws_pdswwip103&sess=sess129"
 
 [[publications.list]]
@@ -124,12 +125,12 @@ note = "pp. 1798–1800"
 [cv]
 updated = 2026-12-24
 languages = "English, Korean"
-# The 2021 TOEFL score is left out: ETS reports scores for two years only.
-# To publish it again, use this line in place of the one above:
+# The 2021 TOEFL score is omitted: ETS reports scores for two years only.
+# To restore it, replace the line above with the one below:
 # languages = "English (TOEFL iBT 107 / 120, 2021), Korean"
 interests = [
   "Neural Gaussian splatting for data augmentation",
-  "Digital twin-based synthetic data generation",
+  "Synthetic data generation from digital twins",
 ]
 
 [[cv.education]]
@@ -152,8 +153,8 @@ when = "2020–2021"
 what = "NetID Co., Ltd."
 detail = "Intern"
 notes = [
-  "Developed a machine learning–based file recommendation service",
-  "Managed datasets derived from client file access logs",
+  "Built a machine-learning file recommendation service",
+  "Managed datasets derived from client file-access logs",
 ]
 
 [[cv.experience]]
@@ -161,9 +162,9 @@ when = "2019–2021"
 what = "The State University of New York, Korea"
 detail = "Undergraduate Researcher"
 notes = [
-  "Aug 2021–Dec 2021: Computer vision–based detection of visible cracks in large structures",
-  "Feb 2020–Jun 2020: Flow-based model (FBM) for image colorization",
-  "Oct 2019–Dec 2019: NLP-based sentence compression algorithm",
+  "Aug 2021–Dec 2021: Computer-vision detection of visible cracks in large structures",
+  "Feb 2020–Jun 2020: Image colorization with a flow-based model (FBM)",
+  "Oct 2019–Dec 2019: NLP sentence-compression algorithm",
 ]
 
 [[cv.awards]]

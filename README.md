@@ -1,49 +1,53 @@
 # jkang.dev
 
-The source of my personal page and CV.
+Source for my personal site and CV.
 
-## Changing what it says
+## Editing the text
 
-All the text is in [`content.toml`](content.toml). The home page and the CV read
-the same list of publications, so a new paper is entered once. Update the date
-under `[cv]` when the CV changes.
+Most of the copy lives in [`content.toml`](content.toml). The home page and the
+CV share the publications list, so a new paper is added once. When the CV
+changes, update the date under `[cv]`.
 
-## Building it
+The caption under the home page drawing, the main section headings, the menu and
+button labels, the footer line and the CV page's search description are in
+`templates/`. The Pause and Play labels are also set in `static/site.js`, and
+the tier names on the data stack are in `build.py`.
 
-Needs Python 3.11 or later.
+## Building
+
+Requires Python 3.11 or later.
 
 ```sh
 pip install -r requirements.txt
 python build.py --serve
 ```
 
-This writes the site to `dist/` and shows it at <http://localhost:8000>. Leave
-out `--serve` to build only. Everything in `dist/` is static, so any web host
-can serve it.
+`build.py` writes the site to `dist/` and, with `--serve`, previews it at
+<http://localhost:8000>; omit `--serve` to build without the server. `dist/` is
+purely static, so any web host can serve it.
 
-The PDF version of the CV comes from the button on the CV page, or from printing
-that page.
+For a PDF of the CV, use the button on the CV page or print that page.
 
-## Where things are
+## Repository layout
 
 | | |
 |---|---|
-| `content.toml` | The text |
-| `templates/` | The two pages |
-| `static/` | Styles, the script that drives the cars, icons and the share image. Colours are at the top of `style.css` |
+| `content.toml` | Most of the site copy |
+| `templates/` | Templates for the two pages, including their fixed text |
+| `static/` | Styles (colours at the top of `style.css`), the script that drives the cars, icons and the share image |
 | `town.py` | Draws the roads, the data stack, the splats and the logo |
-| `build.py` | Puts it all together, and cuts the Korean font down to the characters in use |
-| `tools/images.js` | Remakes the icons and the share image. Run it after changing the drawing, the colours or the name |
+| `build.py` | Builds the site and subsets the Korean font to the characters used |
+| `tools/images.js` | Regenerates the icons and share image; run after changing the drawing, colours, name, tagline or lead sentence |
 
 ## The drawing
 
-The roads are Town04, a map from the [CARLA](https://carla.org) simulator. They
-are drawn from the route waypoints in
-[HPC-CARLA](https://github.com/jeykang/HPC-CARLA), which come from
-[TransFuser](https://github.com/autonomousvision/transfuser) (MIT licence).
+The road network is Town04 from the [CARLA](https://carla.org) simulator, drawn
+from route waypoints in [HPC-CARLA](https://github.com/jeykang/HPC-CARLA) that
+originate in [TransFuser](https://github.com/autonomousvision/transfuser) (MIT
+licence).
 
 ## Fonts
 
 [Archivo](https://github.com/Omnibus-Type/Archivo) for Latin and
 [Pretendard](https://github.com/orioncactus/pretendard) for Korean, both under
-the SIL Open Font License. The licences are in `fonts/`.
+the SIL Open Font License (copies in `fonts/`).

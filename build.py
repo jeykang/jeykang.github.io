@@ -1,4 +1,4 @@
-"""Builds the site into dist/.
+"""Build the site into dist/.
 
     pip install -r requirements.txt
     python build.py            build once
@@ -30,9 +30,9 @@ DIST = ROOT / "dist"
 HANGUL = "\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3"
 KOREAN = re.compile(f"(?:\\d+(?=[{HANGUL}]))?[{HANGUL}](?:[^<>()\\[\\]A-Za-z]*[{HANGUL}])?")
 
-# The three research drawings share one frame (x, y, width, height), so the
-# interchange stays put while the page scrolls from one to the next. The splats
-# reach past the frame to fill windows that are wider or taller than it.
+# The three research drawings share one frame (x, y, width, height) so the
+# interchange stays put while the page scrolls between sheets. The splats extend
+# past the frame to fill windows wider or taller than it.
 FRAME = (-222, -200, 420, 420)
 SPLATS = (-322, -310, 620, 640)
 
@@ -62,9 +62,9 @@ def write(name, data):
 
 
 def hangul_font(pages):
-    """A copy of the Korean font holding only the characters the site uses.
+    """Subset the Korean font to the characters used on the site.
 
-    Pretendard's licence reserves its name, so the reduced copy is renamed.
+    Pretendard's licence reserves its name, so the subset is renamed.
     """
     used = set()
     for page in pages:
