@@ -7,6 +7,7 @@
 
 import datetime
 import functools
+import hashlib
 import html
 import http.server
 import io
@@ -99,10 +100,29 @@ def build():
     env.filters.update(typeset=typeset, authors=functools.partial(authors, me=me), long_date=long_date)
 
     colours = dict(re.findall(r"--([a-z]+):\s*(#[0-9a-f]{6})", (ROOT / "static/style.css").read_text("utf-8")))
+    mark = town.mark()
+    static = ROOT / "static"
+    assets = {path.relative_to(static).as_posix(): path.read_bytes() for path in static.rglob("*") if path.is_file()}
+    # On a tile of its own, the tab icon shows up on light and dark browser tabs.
+    assets["favicon.svg"] = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 120 120">'
+        f'<path fill="{colours["field"]}" d="M-10-10h120v120h-120z"/>'
+        f'<path fill="none" stroke="{colours["ink"]}" stroke-width="13" d="{mark}"/></svg>').encode()
+    assets["splats.svg"] = town.splats(
+        shades={colours["paper"]: 52, colours["haze"]: 26, "#8b919e": 13, colours["signal"]: 9},
+        floor=["#161b26", "#1c2230", "#252c3a"], box=SPLATS).encode()
+
+    def asset(name):
+        """A file's address. It changes with the contents, so that browsers
+        never show a new page with an old, cached stylesheet."""
+        return f"{name}?v={hashlib.sha256(assets[name]).hexdigest()[:8]}"
+
     shared = {
         **content,
+        "asset": asset,
+        "colours": colours,
         "year": max(datetime.date.today().year, content["cv"]["updated"].year),
-        "mark": town.mark(),
+        "mark": mark,
         "frame": " ".join(map(str, FRAME)),
         "splats": SPLATS,
     }
@@ -115,14 +135,8 @@ def build():
 
     if DIST.exists():
         shutil.rmtree(DIST)
-    shutil.copytree(ROOT / "static", DIST)
-    for name, page in pages.items():
-        write(name, page)
-    write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="none" '
-          f'stroke="{colours["signal"]}" stroke-width="13" d="{shared["mark"]}"/></svg>')
-    write("splats.svg", town.splats(
-        shades={colours["paper"]: 52, colours["haze"]: 26, "#8b919e": 13, colours["signal"]: 9},
-        floor=["#16181d", "#1d2026", "#262a31"], box=SPLATS))
+    for name, data in {**assets, **pages}.items():
+        write(name, data)
     write("fonts/archivo.woff2", (ROOT / "fonts/archivo/Archivo-latin-variable.woff2").read_bytes())
     write("fonts/archivo-OFL.txt", (ROOT / "fonts/archivo/OFL.txt").read_bytes())
     font = hangul_font(pages.values())

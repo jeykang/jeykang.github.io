@@ -47,11 +47,13 @@
       {% for paragraph in area.text %}
       <p>{{ paragraph | typeset }}</p>
       {% endfor %}
+      {% if area.facts is defined %}
       <dl>
-        {% for fact in area.facts %}
-        <div><dt>{% if fact[2] is defined %}<a href="{{ fact[2] }}">{{ fact[0] | typeset }}</a>{% else %}{{ fact[0] | typeset }}{% endif %}</dt><dd>{{ fact[1] | typeset }}</dd></div>
+        {% for name, value in area.facts %}
+        <div><dt>{{ name | typeset }}</dt><dd>{{ value | typeset }}</dd></div>
         {% endfor %}
       </dl>
+      {% endif %}
       {% if area.links is defined %}
       <ul class="links">
         {% for name, url in area.links %}
@@ -66,7 +68,7 @@
       {% elif area.id == "data" %}
       <div class="view map"><svg viewBox="{{ frame }}">{{ stack | safe }}</svg></div>
       {% else %}
-      <div class="view map"><svg viewBox="{{ frame }}"><image href="splats.svg" x="{{ splats[0] }}" y="{{ splats[1] }}" width="{{ splats[2] }}" height="{{ splats[3] }}"/></svg></div>
+      <div class="view map"><svg viewBox="{{ frame }}"><image href="{{ asset("splats.svg") }}" x="{{ splats[0] }}" y="{{ splats[1] }}" width="{{ splats[2] }}" height="{{ splats[3] }}"/></svg></div>
       {% endif %}
     </div>
   </article>
@@ -96,5 +98,5 @@
 
 {% block script %}
 <script type="application/json" id="circuits">{{ circuits | safe }}</script>
-<script src="site.js" defer></script>
+<script src="{{ asset("site.js") }}" defer></script>
 {% endblock %}
