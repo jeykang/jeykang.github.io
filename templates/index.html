@@ -25,7 +25,7 @@
     </div>
   </div>
   <p class="lead">{{ person.lead | typeset }}</p>
-  <p class="caption">The roads are Town04, a map in the CARLA simulator, traced from the routes my driving tests use. There are sixteen cars, one for each GPU the tests ran on.
+  <p class="caption">The roads show Town04, a CARLA simulator map, and are traced from the routes my driving tests follow, with one car for each of the sixteen GPUs the tests ran on.
     <button type="button" data-pause hidden>Pause</button></p>
 </section>
 
@@ -92,7 +92,7 @@
 </section>
 {% endblock %}
 
-{% block colophon %}. Town04 is part of the <a href="https://carla.org">CARLA</a> simulator. Set in Archivo and Pretendard.{% endblock %}
+{% block colophon %}. Town04 is from the <a href="https://carla.org">CARLA</a> simulator. Typeset in Archivo and Pretendard.{% endblock %}
 
 {% block script %}
 <script type="application/json" id="circuits">{{ circuits | safe }}</script>

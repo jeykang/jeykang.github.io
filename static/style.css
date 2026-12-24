@@ -139,9 +139,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ------------------------------------------------------------------ Hero */
 
-/* --k is one metre of the map. The poster is sized with it throughout, so the
-   name stays inside the loop at any width. On phones the map is turned to
-   stand upright. */
+/* --k is one metre on the map. Sizing the poster with it keeps the name inside
+   the loop at any viewport width. On narrow screens the map rotates upright. */
 .hero { --k: calc(100vw / 600); position: relative; padding-bottom: 28px; overflow: hidden; }
 .poster { position: relative; height: calc(var(--k) * 1168 + 50px); }
 .hero .map {
@@ -243,8 +242,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .reconstruction a:hover, .foot a:hover { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 .15em var(--paper); }
 .reconstruction :focus-visible, .foot :focus-visible { outline-color: var(--paper); }
 
-/* With room for two columns, the drawings hold still on the screen and each
-   sheet acts as a window onto its own version of the interchange. */
+/* In the two-column layout, the drawings stay fixed on the screen and each
+   sheet scrolls past as a window onto its own version of the interchange. */
 @media (min-width: 900px) and (min-aspect-ratio: 6/5) {
   .sheet { display: grid; grid-template-columns: 44fr 56fr; min-height: calc(100vh + var(--cut)); }
   .window { order: 1; aspect-ratio: auto; margin-bottom: calc(var(--cut) * -1); }

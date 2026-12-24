@@ -1,12 +1,12 @@
-"""Draws the site's artwork from the road network of CARLA's Town04.
+"""Draw the site's artwork from the road network of CARLA's Town04.
 
 Every road below follows the route waypoints in HPC-CARLA
 (leaderboard/data/training_routes/routes_town04_*.xml), rounded to one metre
-and listed in the direction of travel. A few points were added where roads
-join. x points east, y south, z up.
+and ordered in the direction of travel, with a few extra points added at
+junctions. x points east, y south, z up.
 
-The drawing is a plan oblique: the map is turned by 45 degrees and height is
-drawn straight up, so nothing on the ground is distorted.
+The projection is plan oblique: the map turns 45 degrees and height rises
+straight up, keeping ground geometry undistorted.
 """
 
 import json
@@ -79,8 +79,8 @@ RAMPS = {
         "-125,80,7 -118,64,8 -107,50,9 -68,37,10 -2,38,11")),
 }
 
-# The highway that crosses over the interchange. It starts and stops on
-# straight stretches of the ground roads it joins, which hides the joints.
+# The overpass across the interchange. It starts and ends on straight stretches
+# of the ground roads it joins, which hides the seams.
 RAISED = {
     "westbound": (HIGHWAY, _points(
         "320,10,1 308,10,1 255,9,4 183,8,8 123,7,10 49,6,11 -1,6,11 -63,6,10 -114,6,9 -179,6,6 -264,6,2 "
@@ -133,8 +133,8 @@ def _body(lines):
 
 
 def _surface(lines):
-    """The road surface and lane marks. Drawn over every outline, so that
-    roads run into each other where they meet."""
+    """Road surfaces and lane markings. Drawn over all outlines so junctions
+    merge cleanly."""
     return "".join(
         [_stroke("top", w, _path(p)) for w, p in lines]
         + [_stroke("lane", 1, _path(p)) for w, p in lines if w == HIGHWAY])
@@ -183,8 +183,8 @@ def _west_loop():
 
 
 def _unrecorded():
-    """No route drives the inner carriageway of the west loop, so it is only
-    outlined, one highway's width inside the outer one."""
+    """The inner carriageway of the west loop, one highway's width inside the
+    outer one. No route drives it, so it is only outlined."""
     west = GROUND["west"][1][3:-3]
     lines = (_points("-357,22") + _beside(west, 25) + _points("-140,403"),
              _points("-357,38") + _beside(west, 40) + _points("-144,388"))
@@ -209,8 +209,8 @@ def symbols():
 # Closed circuits through the network, in the direction of travel.
 
 def _leg(road, start, stop):
-    """A stretch of road as (point, raised) pairs, from the waypoint nearest
-    to start to the one nearest to stop."""
+    """Return (point, raised) pairs along road, from the waypoint nearest start
+    to the one nearest stop."""
     if road in RAMPS:
         part, pts = RAMPS[road]
         # A car changes level one waypoint before the surfaces join.
@@ -294,8 +294,8 @@ def cars():
 
 
 # ------------------------------------------------------------------- Stack
-# The interchange on the top plate of a stack: three thin tiers of metadata
-# over a block of files that runs off the bottom of the page.
+# The interchange on the top plate of a stack: three thin metadata plates over
+# a block of files extending off the bottom of the page.
 
 PLATE = 158         # half the width of a plate, in metres
 SHRINK = 0.82
@@ -364,10 +364,10 @@ def stack(labels, gap=25, depth=420):
 # ------------------------------------------------------------------ Splats
 
 def splats(shades, floor, box, count=1250, seed=4):
-    """The interchange as flat ellipses, the way a splat renderer sees it.
+    """Render the interchange as flat ellipses, mimicking a splat renderer.
 
-    shades: colours for the roads and how common each one is.
-    floor: colours for the ground.
+    shades: road colours, each with its weight.
+    floor: ground colours.
     """
     rng = random.Random(seed)
     left, top, width, height = box
