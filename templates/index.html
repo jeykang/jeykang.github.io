@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{# The town in four layers: the ground, cars on it, raised roads, cars on those. #}
+{% macro map(box) %}
+<svg viewBox="{{ box }}"><use href="#town-west" class="island"/><use href="#town-ground"/></svg>
+{% for raised in (0, 1) %}
+{% if raised %}<svg viewBox="{{ box }}"><use href="#town-raised"/></svg>{% endif %}
+<svg viewBox="{{ box }}" data-cars="{{ raised }}">
+{% for x, y, heading, level in cars %}
+{% if level == raised %}<g class="car" data-car="{{ loop.index0 }}" transform="translate({{ x | round(1) }} {{ y | round(1) }})"><path class="car-side" transform="translate(0 2.6) rotate({{ heading | round }})" d="{{ car }}"/><path class="car-top" transform="rotate({{ heading | round }})" d="{{ car }}"/></g>{% endif %}
+{% endfor %}
+</svg>
+{% endfor %}
+{% endmacro %}
+
+{% block main %}
+<svg class="defs" aria-hidden="true"><defs>{{ symbols | safe }}</defs></svg>
+
+<section class="hero">
+  <div class="poster">
+    <div class="map" data-map aria-hidden="true">{{ map("-620 -345 1160 700") }}</div>
+    <div class="title">
+      <h1>{% for part in person.name.split() %}{{ part }}{% if not loop.last %} <br>{% endif %}{% endfor %}</h1>
+      <p>{{ person.tagline | typeset }}</p>
+    </div>
+  </div>
+  <p class="lead">{{ person.lead | typeset }}</p>
+  <p class="caption">The roads are Town04, a map in the CARLA simulator, traced from the routes my driving tests use. There are sixteen cars, one for each GPU the tests ran on.
+    <button type="button" data-pause hidden>Pause</button></p>
+</section>
+
+<section class="about" aria-label="About">
+  {% for paragraph in person.bio %}
+  <p>{{ paragraph | typeset }}</p>
+  {% endfor %}
+</section>
+
+<section class="research" id="research">
+  <header>
+    <h2>Research</h2>
+    <p>{{ research.intro | typeset }}</p>
+  </header>
+  {% for area in research.areas %}
+  <article class="sheet {{ area.id }}">
+    <div class="words">
+      <h3>{{ area.title | typeset }}</h3>
+      {% for paragraph in area.text %}
+      <p>{{ paragraph | typeset }}</p>
+      {% endfor %}
+      <dl>
+        {% for fact in area.facts %}
+        <div><dt>{% if fact[2] is defined %}<a href="{{ fact[2] }}">{{ fact[0] | typeset }}</a>{% else %}{{ fact[0] | typeset }}{% endif %}</dt><dd>{{ fact[1] | typeset }}</dd></div>
+        {% endfor %}
+      </dl>
+      {% if area.links is defined %}
+      <ul class="links">
+        {% for name, url in area.links %}
+        <li><a href="{{ url }}">{{ name }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    <div class="window"{% if area.id == "evaluation" %} data-map{% endif %} aria-hidden="true">
+      {% if area.id == "evaluation" %}
+      <div class="view map">{{ map(frame) }}</div>
+      {% elif area.id == "data" %}
+      <div class="view map"><svg viewBox="{{ frame }}">{{ stack | safe }}</svg></div>
+      {% else %}
+      <div class="view map"><svg viewBox="{{ frame }}"><image href="splats.svg" x="{{ splats[0] }}" y="{{ splats[1] }}" width="{{ splats[2] }}" height="{{ splats[3] }}"/></svg></div>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="papers" id="publications">
+  <h2>Publications</h2>
+  <ol>
+    {% for paper in publications.list %}
+    <li{% if not loop.changed(paper.year) %} class="same-year"{% endif %}>
+      <span class="year">{{ paper.year }}</span>
+      <div>
+        <h3>{% if paper.url is defined %}<a href="{{ paper.url }}">{{ paper.title | typeset }}</a>{% else %}{{ paper.title | typeset }}{% endif %}</h3>
+        {% if paper.title_en is defined %}<p class="translation">{{ paper.title_en | typeset }}</p>{% endif %}
+        <p>{{ paper.authors | authors }}</p>
+        <p>{{ paper.venue | typeset }}{% if paper.note is defined %}, {{ paper.note | typeset }}{% endif %}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="more"><a class="button" href="cv.html">Read the full CV</a></p>
+</section>
+{% endblock %}
+
+{% block colophon %}. Town04 is part of the <a href="https://carla.org">CARLA</a> simulator. Set in Archivo and Pretendard.{% endblock %}
+
+{% block script %}
+<script type="application/json" id="circuits">{{ circuits | safe }}</script>
+<script src="site.js" defer></script>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Curriculum Vitae | {{ person.name }}{% endblock %}
+{% block description %}Curriculum vitae of {{ person.name }}: education, publications, experience and awards.{% endblock %}
+
+{% macro entries(items) %}
+<ul class="entries">
+  {% for item in items %}
+  <li>
+    <span class="when">{{ item.when }}</span>
+    <div>
+      <h3>{{ item.what | typeset }}</h3>
+      {% if item.detail is defined %}<p>{{ item.detail | typeset }}</p>{% endif %}
+      {% if item.notes is defined %}
+      <ul>
+        {% for note in item.notes %}
+        <li>{{ note | typeset }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% block main %}
+<header class="cv-head">
+  <h1>{{ person.name }}</h1>
+  <p class="kind">Curriculum Vitae</p>
+  <p class="updated">Updated <time datetime="{{ cv.updated }}">{{ cv.updated | long_date }}</time></p>
+  <button class="button" type="button" data-print hidden>Print or save as PDF</button>
+</header>
+
+<div class="cv-body">
+<section>
+  <h2>General Information</h2>
+  <dl class="entries">
+    <div><dt>Email</dt><dd><a href="mailto:{{ person.email }}">{{ person.email }}</a></dd></div>
+    <div><dt>Web</dt><dd><a href="{{ site.url }}">{{ site.url.split("//")[1] }}</a>, <a href="{{ person.github }}">{{ person.github.split("//")[1] }}</a>, <a href="{{ person.scholar }}">Google Scholar</a></dd></div>
+    <div><dt>Languages</dt><dd>{{ cv.languages | typeset }}</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>Education</h2>
+  {{ entries(cv.education) }}
+</section>
+
+<section class="long">
+  <h2>Publications</h2>
+  <ol class="entries">
+    {% for paper in publications.list %}
+    <li>
+      <span class="when">{{ paper.year }}</span>
+      <div>
+        <h3>{% if paper.url is defined %}<a href="{{ paper.url }}">{{ paper.title | typeset }}</a>{% else %}{{ paper.title | typeset }}{% endif %}</h3>
+        {% if paper.title_en is defined %}<p>[{{ paper.title_en | typeset }}]</p>{% endif %}
+        <p>{{ paper.authors | authors }}</p>
+        <p><i>{{ paper.venue | typeset }}</i>{% if paper.note is defined %}, {{ paper.note | typeset }}{% endif %}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  {{ entries(cv.experience) }}
+</section>
+
+<section>
+  <h2>Awards</h2>
+  {{ entries(cv.awards) }}
+</section>
+
+<section>
+  <h2>Academic Interests</h2>
+  <ul class="entries plain">
+    {% for interest in cv.interests %}
+    <li>{{ interest | typeset }}</li>
+    {% endfor %}
+  </ul>
+</section>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="site.js" defer></script>
+{% endblock %}
