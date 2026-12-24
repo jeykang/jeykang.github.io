@@ -1,6 +1,6 @@
 // Regenerate the images in static/ from the built site (social preview, Apple
-// touch icon, fallback favicon). Run only after changing the drawing, colours
-// or name. Requires Node and Playwright:
+// touch icon, fallback favicon). Run only after changing the drawing, colours,
+// name, tagline or lead sentence. Requires Node and Playwright:
 //
 //   npm install --no-save playwright && npx playwright install chromium
 //   python build.py && node tools/images.js && python build.py
