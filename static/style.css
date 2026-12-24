@@ -38,6 +38,7 @@
 
 *, ::before, ::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--haze); overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; font-weight: inherit; }
 ul, ol { list-style: none; }
@@ -214,6 +215,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 
 /* -------------------------------------------------------------- Research */
+
+.research { scroll-margin-top: clamp(32px, 5vw, 72px); }
 
 /* Each sheet laps over the one before, with a corner cut away to show it. */
 .sheet { position: relative; margin-top: calc(var(--cut) * -1); padding-bottom: var(--cut); clip-path: var(--chamfer); }
