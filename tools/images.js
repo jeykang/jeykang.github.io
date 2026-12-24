@@ -40,21 +40,16 @@ function ico(images) {
   await page.addStyleTag({ content: ".bar, .caption { display: none } .hero { height: 638px; margin-top: -8px }" });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: out("card.png") });
-  const colour = (name) => page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
-  const [ink, signal] = [await colour("--ink"), await colour("--signal")];
 
   const favicon = fs.readFileSync(path.join(dist, "favicon.svg"), "utf8");
-  const icon = await browser.newPage();
-  async function draw(svg, size, scale, background) {
-    await icon.setViewportSize({ width: size, height: size });
-    await icon.setContent(`<body style="margin:0;height:100vh;display:grid;place-items:center;background:${background}">
-      <div style="width:${scale * 100}%">${svg}</div>`);
-    return icon.screenshot({ omitBackground: true });
+  async function icon(size) {
+    await page.setViewportSize({ width: size, height: size });
+    await page.setContent(`<body style="margin:0">${favicon}`);
+    return page.screenshot();
   }
-  const tile = favicon.replace(signal, ink).replace('stroke-width="13"', 'stroke-width="11"');
-  fs.writeFileSync(out("apple-touch-icon.png"), await draw(tile, 180, 0.8, signal));
+  fs.writeFileSync(out("apple-touch-icon.png"), await icon(180));
   const sizes = [];
-  for (const size of [16, 32, 48]) sizes.push({ size, png: await draw(favicon, size, 1, "none") });
+  for (const size of [16, 32, 48]) sizes.push({ size, png: await icon(size) });
   fs.writeFileSync(out("favicon.ico"), ico(sizes));
 
   await browser.close();

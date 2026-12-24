@@ -26,7 +26,7 @@ bio = [
 
 # ---------------------------------------------------------------- Research
 
-# Each fact is a name and a value, with a web address as an optional third item.
+# Each fact is a name and a value. Facts and links are both optional.
 
 [research]
 intro = "One interchange, three views: test route, dataset, and reconstruction."
@@ -69,10 +69,6 @@ id = "reconstruction"
 title = "Reconstruction"
 text = [
   "Rebuilding a scene in 3D lets you view it from new angles or alter it to create training data that was never recorded. I'm interested in neural Gaussian splatting for data augmentation and digital twins for synthetic data.",
-]
-facts = [
-  ["cse_neural_recon", "Converts RGB-D video from surveillance robots into 3D point clouds", "https://github.com/jeykang/cse_neural_recon"],
-  ["gcnnpcr", "Completes partial point clouds of indoor scenes", "https://github.com/jeykang/gcnnpcr"],
 ]
 
 

@@ -325,7 +325,7 @@ def _clip(points):
     return out
 
 
-def stack(labels, gap=25, depth=420):
+def stack(labels, gap=29, depth=420):
     """labels: the plates from top to bottom; the last is the block of files."""
     middle = project((*CENTRE, 0))
     half = PLATE * math.sqrt(2) * SHRINK
@@ -350,7 +350,7 @@ def stack(labels, gap=25, depth=420):
         out.append(f'<path class="plate plate-{i}" d="{_path([top, right, bottom, left], close=True)}"/>')
         # Labels run along the lower right edge and end near the right corner.
         out.append(f'<text class="label" text-anchor="end" transform="translate({right[0]:.1f} {right[1]:.1f}) '
-                   f'rotate(-45)" x="-9" y="-5.5">{labels[i]}</text>')
+                   f'rotate(-45)" x="-9" y="-4">{labels[i]}</text>')
 
     roads = {HIGHWAY: "", RAMP: ""}
     names = [GROUND["southbound"], GROUND["northbound"], *RAISED.values(), *((RAMP, p) for _, p in RAMPS.values())]
