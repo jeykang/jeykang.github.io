@@ -28,6 +28,15 @@ purely static, so any web host can serve it.
 
 For a PDF of the CV, use the button on the CV page or print that page.
 
+## Publishing
+
+[`.github/workflows/publish.yml`](.github/workflows/publish.yml) builds the site
+on pull requests and, on pushes to `main`, publishes it to <https://jkang.dev>
+through GitHub Pages. The workflow can also be run manually from the Actions tab.
+
+In the repository settings, the Pages source must be set to GitHub Actions. The
+custom domain is configured there as well.
+
 ## Repository layout
 
 | | |
